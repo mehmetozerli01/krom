@@ -9,6 +9,11 @@ export default function RegisterForm({ navigation }: any) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
+  const validatePassword = (password: string) => {
+    const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+    return regex.test(password);
+  };
+
   const handleRegister = async () => {
     if (!name || !email || !password || !confirmPassword) {
       Alert.alert("Hata", "Tüm alanları doldurunuz!");
@@ -17,6 +22,14 @@ export default function RegisterForm({ navigation }: any) {
 
     if (password !== confirmPassword) {
       Alert.alert("Hata", "Şifreler uyuşmuyor!");
+      return;
+    }
+
+    if (!validatePassword(password)) {
+      Alert.alert(
+        "Şifre Hatası",
+        "Şifre en az 8 karakter olmalı, büyük harf, küçük harf ve sayı içermelidir."
+      );
       return;
     }
 
