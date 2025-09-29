@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, TextInput, Button, StyleSheet, Alert, Text } from "react-native";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { auth } from "../../services/firebase";
 
 export default function RegisterForm({ navigation }: any) {
@@ -34,11 +34,29 @@ export default function RegisterForm({ navigation }: any) {
     }
 
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      Alert.alert("Başarılı", `${name}, kayıt işleminiz tamamlandı!`);
-      navigation.navigate("Login");
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+
+      // 🔹 Email doğrulama maili gönder
+      if (userCredential.user) {
+        await sendEmailVerification(userCredential.user);
+        Alert.alert(
+          "Kayıt Başarılı",
+          "Kayıt tamamlandı! Lütfen e-posta adresinize gönderilen doğrulama linkine tıklayarak hesabınızı aktif edin."
+        );
+        navigation.navigate("Login");
+      }
     } catch (error: any) {
-      Alert.alert("Hata", error.message);
+      console.log("Firebase Error Code:", error.code);
+
+      if (error.code === "auth/invalid-email") {
+        Alert.alert("Hata", "Geçersiz e-posta adresi.");
+      } else if (error.code === "auth/email-already-in-use") {
+        Alert.alert("Hata", "Bu e-posta zaten kullanılıyor.");
+      } else if (error.code === "auth/weak-password") {
+        Alert.alert("Hata", "Şifre çok zayıf.");
+      } else {
+        Alert.alert("Hata", error.message);
+      }
     }
   };
 
