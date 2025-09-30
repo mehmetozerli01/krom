@@ -10,6 +10,5 @@ const firebaseConfig = {
   appId: "1:784364298333:android:2e1657ff412e8bf6d12db4"
 };
 
-
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);

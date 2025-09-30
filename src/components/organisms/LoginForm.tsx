@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, TextInput, Button, StyleSheet, Alert, Text } from "react-native";
+import { View, TextInput, Button, StyleSheet, Alert, Text,TouchableOpacity } from "react-native";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../services/firebase";
 
@@ -65,6 +65,12 @@ export default function LoginForm({ navigation }: any) {
       />
 
       <Button title="Giriş Yap" onPress={handleLogin} color="#1E90FF" />
+      <TouchableOpacity onPress={() => navigation.navigate("ForgotPassword")}>
+  <Text style={{ color: "blue", marginTop: 10, textAlign: "center" }}>
+    Şifremi Unuttum?
+  </Text>
+</TouchableOpacity>
+
     </View>
   );
 }
