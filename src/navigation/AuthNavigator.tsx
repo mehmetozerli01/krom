@@ -2,8 +2,9 @@ import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
-import ForgotPasswordScreen from "../screens/ForgotPasswordScreen"; // 🔹 yeni ekran
-
+import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
+import HomeScreen from "../screens/HomeScreen";
+import NewsScreen from "../screens/NewsScreen";
 const Stack = createNativeStackNavigator();
 
 export default function AuthNavigator() {
@@ -23,6 +24,16 @@ export default function AuthNavigator() {
         name="ForgotPassword"
         component={ForgotPasswordScreen}
         options={{ title: "Şifremi Unuttum" }} // 🔹 burada başlık görünsün
+      />
+      <Stack.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="News"
+        component={NewsScreen}
+        options={{ headerShown: true }}
       />
     </Stack.Navigator>
   );
