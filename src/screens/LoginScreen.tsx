@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Alert, ImageBackground } from "react-native";
 import LoginForm from "../components/organisms/LoginForm";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import { GoogleAuthProvider, signInWithCredential } from "firebase/auth";
@@ -40,35 +40,81 @@ export default function LoginScreen({ navigation }: any) {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Giriş Yap</Text>
+    <ImageBackground 
+      source={require('../assets/images/mr-cup-fabien-barral-Mwuod2cm8g4-unsplash.jpg')} 
+      style={styles.backgroundImage}
+      resizeMode="cover"
+    >
+      <View style={styles.overlay}>
+        <View style={styles.container}>
+          <Text style={styles.title}>Giriş Yap</Text>
 
-      {/* Email/Password ile giriş formu */}
-      <LoginForm navigation={navigation} />
+          {/* Email/Password ile giriş formu */}
+          <LoginForm navigation={navigation} />
 
-      {/* Google ile giriş butonu */}
-      <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
-        <Text style={styles.googleButtonText}>Google ile Giriş Yap</Text>
-      </TouchableOpacity>
+          {/* Google ile giriş butonu */}
+          <TouchableOpacity style={styles.googleButton} onPress={handleGoogleLogin}>
+            <Text style={styles.googleButtonText}>Google ile Giriş Yap</Text>
+          </TouchableOpacity>
 
-      {/* Kayıt sayfasına link */}
-      <TouchableOpacity onPress={() => navigation.navigate("Register")}>
-        <Text style={styles.link}>Hesabın yok mu? Kayıt Ol</Text>
-      </TouchableOpacity>
-    </View>
+          {/* Kayıt sayfasına link */}
+          <TouchableOpacity onPress={() => navigation.navigate("Register")}>
+            <Text style={styles.link}>Hesabın yok mu? Kayıt Ol</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", padding: 20 },
-  title: { fontSize: 24, fontWeight: "bold", marginBottom: 20, textAlign: "center" },
-  link: { marginTop: 20, color: "#1E90FF", textAlign: "center" },
+  backgroundImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+  },
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.4)', // Hafif koyu overlay
+  },
+  container: { 
+    flex: 1, 
+    justifyContent: "center", 
+    padding: 20 
+  },
+  title: { 
+    fontSize: 24, 
+    fontWeight: "bold", 
+    marginBottom: 20, 
+    textAlign: "center",
+    color: "#fff",
+    textShadowColor: 'rgba(0, 0, 0, 0.8)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
+  },
+  link: { 
+    marginTop: 20, 
+    color: "#87CEEB", 
+    textAlign: "center",
+    textShadowColor: 'rgba(0, 0, 0, 0.8)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
+  },
   googleButton: {
-    backgroundColor: "#4285F4",
+    backgroundColor: "rgba(66, 133, 244, 0.9)",
     padding: 12,
     borderRadius: 8,
     alignItems: "center",
     marginTop: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
   },
-  googleButtonText: { color: "#fff", fontSize: 16, fontWeight: "bold" },
+  googleButtonText: { 
+    color: "#fff", 
+    fontSize: 16, 
+    fontWeight: "bold" 
+  },
 });

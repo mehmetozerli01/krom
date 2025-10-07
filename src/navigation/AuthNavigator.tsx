@@ -5,6 +5,7 @@ import RegisterScreen from "../screens/RegisterScreen";
 import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 import HomeScreen from "../screens/HomeScreen";
 import NewsScreen from "../screens/NewsScreen";
+import DetailScreen from "../screens/DetailScreen";
 const Stack = createNativeStackNavigator();
 
 export default function AuthNavigator() {
@@ -34,6 +35,11 @@ export default function AuthNavigator() {
         name="News"
         component={NewsScreen}
         options={{ headerShown: true }}
+      />
+      <Stack.Screen
+        name="Detail"
+        component={DetailScreen}
+        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   );
